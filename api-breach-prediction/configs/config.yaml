@@ -1,0 +1,22 @@
+seed: 42
+model_type: rf
+n_estimators: [100, 200]
+max_depth: [None, 10, 20]
+cv: 5
+scoring: f1
+test_size: 0.2
+
+categorical_features:
+  - client_ip
+  - path
+  - user_agent
+numeric_features:
+  - response_time
+  - payload_size
+  - header_count
+
+label_column: is_breach
+rolling_window: 5
+
+model_path: models/breach_model.pkl
+scaler_path: data/processed/scaler.pkl
